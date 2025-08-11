@@ -46,5 +46,5 @@ Specify your license here, e.g., MIT License.
 
 ---
 
-**Author:** dfyR433  
+**By:** dfyR433  
 **Date:** 2025  
