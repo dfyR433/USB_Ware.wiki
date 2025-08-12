@@ -42,4 +42,4 @@ This project uses an ESP32 as a USB HID keyboard device to inject a Python scrip
 - Add persistence or trigger options.
 
 ## License
-Specify your license here, e.g., MIT License.
+MIT License.
