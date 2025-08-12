@@ -43,8 +43,3 @@ This project uses an ESP32 as a USB HID keyboard device to inject a Python scrip
 
 ## License
 Specify your license here, e.g., MIT License.
-
----
-
-**By:** dfyR433  
-**Date:** 2025  
