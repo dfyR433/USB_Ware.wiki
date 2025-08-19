@@ -40,16 +40,15 @@ USB_Ware uses an **ESP32 as a USB HID keyboard** to inject a Python script into 
 // ================= User Settings =================
 
 // Select feature:
-// Options: 
+// Options:
 // "richroll"           -> Rickroll YouTube prank
 // "captive_portal"     -> Launch captive portal with DNS redirection
 // "script"             -> Execute embedded HID scripts
 // "script_richroll"    -> Script + Rickroll
-// "barrelroll"         -> Barrel roll animation/demo
+// "barrel_roll"        -> Barrel roll animation/demo
 // "note"               -> Type notes automatically
-// "brute_force"        -> Android PIN brute-force demo
-// "all_brute_force"    -> Run all brute-force features
-// "all_script_brute"   -> Run all script + brute-force features
+// "brute_force"        -> Android PIN brute force demo
+// "all-brute_force"    -> All except brute force
 const char* feature = "richroll";
 
 // Brute-force delay in milliseconds per attempt
@@ -71,6 +70,8 @@ float Delay = 40.0;
 
 // YouTube URL for Rickroll payload
 const char* linkURL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+
+//--------------------------------------------------
 ````
 
 ---
