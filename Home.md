@@ -1,106 +1,78 @@
-# Welcome to the USB_Ware Wiki!
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>USB Ware Wiki</h1>
+<p>Welcome to the <strong>USB Ware Wiki</strong>, your guide to understanding, configuring, and extending the USB Ware firmware.</p>
+<hr>
+<h2>Overview</h2>
+<p><strong>USB Ware</strong> is a web-controlled USB HID firmware designed for ESP32-S2/S3 boards. It allows users to trigger keyboard/mouse actions, educational Python demos, and fun payloads (like Rickrolls) directly through a Wi-Fi-hosted control panel.</p>
+<p>It demonstrates:</p>
+<ul>
+<li>
+<p>How web interfaces can interact with HID devices.</p>
+</li>
+<li>
+<p>Safe scripting and file automation concepts.</p>
+</li>
+<li>
+<p>The importance of understanding USB security and ethical hacking principles.</p>
+</li>
+</ul>
+<blockquote>
+<p>⚠️ Use only in a controlled, offline, or consented environment. This project is for education and cybersecurity research <strong>only</strong>.</p>
+</blockquote>
+<hr>
+<h2>System Architecture</h2>
+<h3>Components</h3>
 
-## Overview
-USB_Ware uses an **ESP32 as a USB HID keyboard** to inject a Python script into a Windows machine for file encryption or decryption. The script auto-installs required Python libraries and runs silently via PowerShell.
+File | Purpose
+-- | --
+latest_release.ino | Main Arduino sketch that initializes Wi‑Fi, DNS, and the web server. Handles form requests and triggers HID payloads.
+Configs.h | Contains global configuration, HTML web UI, and AP/network parameters.
+USB_Tools.h | Implements HID functions (keyboard/mouse), payloads, and Python script logic.
 
----
 
-## Features
-- **USB HID keyboard emulation**  
-- **Inject Python encryption/decryption script**  
-- **Auto-install `cryptography` Python library** if missing  
-- **Encrypt (`"e"`) and decrypt (`"d"`) modes**  
-- **Save encryption key** with backup and hidden storage  
-- **Progress bar** shown during operation  
-- **Captive portal** for instructional landing pages (minimal, corporate, neon)  
-- **Rickroll YouTube prank**  
-- **Script execution** via embedded payloads or SPIFFS  
-- **Barrel roll animation/demo**  
-- **Automatic note typing**  
-- **Android PIN brute-force demo**  
-- **All-feature combinations** for script + brute-force experiments  
-
----
-
-## Hardware Requirements
-- ESP32 board with USB HID support (e.g., ESP32-S2)  
-- USB cable to connect to the target PC  
-
----
-
-## Software Requirements
-- Arduino IDE with ESP32 HID boards support  
-- Python installed on the target Windows machine (or portable Python bundled)  
-
----
-
-## Full Code Configuration
-
-```cpp
-// ================= User Settings =================
-
-// Select feature:
-// Options:
-// "richroll"           -> Rickroll YouTube prank
-// "captive_portal"     -> Launch captive portal with DNS redirection
-// "script"             -> Execute embedded HID scripts
-// "script_richroll"    -> Script + Rickroll
-// "barrel_roll"        -> Barrel roll animation/demo
-// "note"               -> Type notes automatically
-// "brute_force"        -> Android PIN brute force demo
-// "all-brute_force"    -> All except brute force
-const char* feature = "richroll";
-
-// Brute-force delay in milliseconds per attempt
-int bruteDelay = 100;
-
-// Captive portal Wi-Fi AP settings
-String inputSSID = "Captive portal";  // SSID
-String inputPASS = "12345678";       // Password (leave empty for open network)
-String portalName = "super portal";  // Portal name
-
-// Encryption/Decryption mode: "e" = encrypt, "d" = decrypt
-const char* MODE = "e";
-
-// Target folder inside user profile (Desktop, Documents, Downloads, etc.)
-const char* TARGET_FOLDER_NAME = "Desktop";
-
-// Typing delay multiplier (affects HID typing speed)
-float Delay = 40.0;
-
-// YouTube URL for Rickroll payload
-const char* linkURL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
-
-//--------------------------------------------------
-````
-
----
-
-## Configuration Notes
-
-* Change the target folder inside the embedded Python script.
-* Modify encryption password and salt values in the Python code.
-* Adjust typing delays to match the target machine performance.
-
----
-
-## Limitations
-
-* Requires Python installed on the target machine.
-* Works only on Windows with PowerShell available.
-* Delay and speed values might need tuning per system performance.
-
----
-
-## Next Steps / Future Improvements
-
-* Add dynamic folder selection and password input.
-* Support macOS and Linux targets.
-* Add a remote control interface or GUI.
-* Add persistence or trigger options for automated execution.
-
----
-
-## License
-
-MIT License — Free for **educational and research purposes only**.
+<hr>
+<h2>Learning Focus</h2>
+<p>This firmware demonstrates:</p>
+<ul>
+<li>
+<p>How <strong>USB HID injection</strong> works at a low level.</p>
+</li>
+<li>
+<p>How to <strong>safely sandbox scripts</strong> for security testing.</p>
+</li>
+<li>
+<p>How to <strong>serve and process forms</strong> with ESP32 web servers.</p>
+</li>
+<li>
+<p>How to <strong>embed full HTML pages</strong> in C headers.</p>
+</li>
+</ul>
+<hr>
+<h2>Future Improvements</h2>
+<ul>
+<li>
+<p>Add authentication for the web UI.</p>
+</li>
+<li>
+<p>Add new payload categories (system info, diagnostics, custom DuckyScript).</p>
+</li>
+<li>
+<p>Integrate SPIFFS to load external payloads dynamically.</p>
+</li>
+<li>
+<p>Include status LEDs and sound feedback.</p>
+</li>
+<li>
+<p>Add serial debug console for advanced logging.</p>
+</li>
+</ul>
+<hr>
+<h2>License</h2>
+<pre><code>MIT License
+Copyright (c) &lt;2025&gt; dfyR433
+</code></pre>
+<hr>
+</body>
+</body>
+</html>
