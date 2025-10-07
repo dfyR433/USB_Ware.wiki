@@ -18,7 +18,7 @@
 </li>
 </ul>
 <blockquote>
-<p>⚠️ Use only in a controlled, offline, or consented environment. This project is for education and cybersecurity research <strong>only</strong>.</p>
+<p>⚠️ Use Python script only in a controlled or consented environment.</p>
 </blockquote>
 <hr>
 <h2>System Architecture</h2>
